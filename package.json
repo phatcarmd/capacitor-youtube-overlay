@@ -1,0 +1,68 @@
+{
+  "name": "capacitor-youtube-overlay",
+  "version": "1.0.0",
+  "description": "Capacitor plugin for iOS that renders a native WKWebView YouTube player overlaid on a webview iframe position. Solves iOS Error 153.",
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "files": [
+    "android/src/main/",
+    "android/build.gradle",
+    "dist/",
+    "ios/Plugin/",
+    "CapacitorYoutubeOverlay.podspec"
+  ],
+  "author": "Phat Vuong <phatvuong.sm@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": [
+    "capacitor",
+    "plugin",
+    "youtube",
+    "overlay",
+    "ios",
+    "wkwebview",
+    "iframe"
+  ],
+  "scripts": {
+    "build": "npm run clean && npm run docgen && tsc && rollup -c rollup.config.js",
+    "clean": "rimraf ./dist",
+    "watch": "tsc --watch",
+    "docgen": "docgen --api YoutubeOverlayPlugin --output-readme README.md",
+    "lint": "eslint . --ext ts",
+    "fmt": "prettier --write --parser typescript \"src/**/*.ts\""
+  },
+  "devDependencies": {
+    "@capacitor/android": "^5.0.0",
+    "@capacitor/core": "^5.0.0",
+    "@capacitor/ios": "^5.0.0",
+    "@capacitor/docgen": "^0.2.2",
+    "@rollup/plugin-node-resolve": "^15.0.0",
+    "@typescript-eslint/eslint-plugin": "^5.30.7",
+    "@typescript-eslint/parser": "^5.30.7",
+    "eslint": "^8.20.0",
+    "prettier": "^2.7.1",
+    "rimraf": "^3.0.2",
+    "rollup": "^3.7.5",
+    "typescript": "~4.7.4"
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^5.0.0"
+  },
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    },
+    "android": {
+      "src": "android"
+    }
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "all",
+    "printWidth": 100
+  }
+}
